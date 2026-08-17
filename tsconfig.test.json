@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "dist-test",
+    "sourceMap": false,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false
+  },
+  // Only modules with no `vscode` import can be compiled for plain-node tests.
+  "include": [
+    "src/jira/**/*.ts",
+    "src/tree/grouping.ts",
+    "src/git/naming.ts",
+    "src/git/status.ts",
+    "src/git/branches.ts",
+    "src/git/remote.ts",
+    "src/store/model.ts",
+    "test/**/*.ts"
+  ]
+}

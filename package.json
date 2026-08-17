@@ -1,0 +1,501 @@
+{
+  "name": "jiradescent",
+  "displayName": "Jiradescent",
+  "description": "Manage Jira tickets and their branches across multiple repos",
+  "version": "0.0.1",
+  "publisher": "local",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "jiradescent",
+          "title": "Jiradescent",
+          "icon": "resources/jiradescent.svg"
+        }
+      ]
+    },
+    "views": {
+      "jiradescent": [
+        {
+          "id": "jiradescentTickets",
+          "name": "Board",
+          "icon": "resources/jiradescent.svg"
+        },
+        {
+          "id": "jiradescentProjects",
+          "name": "Projects",
+          "icon": "resources/jiradescent.svg"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "jiradescentTickets",
+        "contents": "Sign in to Jira to see your tickets.\n[Sign In](command:jiradescent.signIn)\n\nThen set your site URL and email in settings.\n[Open Settings](command:jiradescent.openSettings)"
+      },
+      {
+        "view": "jiradescentProjects",
+        "contents": "Projects group tickets so you can check out all their branches at once.\n[Create Project](command:jiradescent.createProject)\n\nDrag tickets from the Board onto a project to add them."
+      }
+    ],
+    "commands": [
+      {
+        "command": "jiradescent.signIn",
+        "title": "Sign In",
+        "category": "Jiradescent"
+      },
+      {
+        "command": "jiradescent.signOut",
+        "title": "Sign Out",
+        "category": "Jiradescent"
+      },
+      {
+        "command": "jiradescent.testConnection",
+        "title": "Test Connection",
+        "category": "Jiradescent"
+      },
+      {
+        "command": "jiradescent.openSettings",
+        "title": "Open Settings",
+        "category": "Jiradescent"
+      },
+      {
+        "command": "jiradescent.refresh",
+        "title": "Refresh",
+        "category": "Jiradescent",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "jiradescent.openInBrowser",
+        "title": "Open in Browser",
+        "category": "Jiradescent"
+      },
+      {
+        "command": "jiradescent.copyKey",
+        "title": "Copy Ticket Key",
+        "category": "Jiradescent"
+      },
+      {
+        "command": "jiradescent.copyKeyAndSummary",
+        "title": "Copy Key + Summary",
+        "category": "Jiradescent"
+      },
+      {
+        "command": "jiradescent.createBranches",
+        "title": "Create Branches\u2026",
+        "category": "Jiradescent",
+        "icon": "$(git-branch)"
+      },
+      {
+        "command": "jiradescent.checkoutTicket",
+        "title": "Checkout Ticket",
+        "category": "Jiradescent",
+        "icon": "$(check)"
+      },
+      {
+        "command": "jiradescent.linkBranch",
+        "title": "Link Existing Branch\u2026",
+        "category": "Jiradescent"
+      },
+      {
+        "command": "jiradescent.unlinkBranch",
+        "title": "Unlink Branch",
+        "category": "Jiradescent"
+      },
+      {
+        "command": "jiradescent.createProject",
+        "title": "Create Project\u2026",
+        "category": "Jiradescent",
+        "icon": "$(new-folder)"
+      },
+      {
+        "command": "jiradescent.addToProject",
+        "title": "Add to Project\u2026",
+        "category": "Jiradescent"
+      },
+      {
+        "command": "jiradescent.removeFromProject",
+        "title": "Remove from Project",
+        "category": "Jiradescent"
+      },
+      {
+        "command": "jiradescent.renameProject",
+        "title": "Rename Project\u2026",
+        "category": "Jiradescent"
+      },
+      {
+        "command": "jiradescent.deleteProject",
+        "title": "Delete Project",
+        "category": "Jiradescent"
+      },
+      {
+        "command": "jiradescent.checkoutProject",
+        "title": "Checkout Project",
+        "category": "Jiradescent",
+        "icon": "$(check-all)"
+      },
+      {
+        "command": "jiradescent.listRepos",
+        "title": "List Discovered Repositories",
+        "category": "Jiradescent"
+      },
+      {
+        "command": "jiradescent.setStartBranch",
+        "title": "Set Start Branch for Repository\u2026",
+        "category": "Jiradescent"
+      },
+      {
+        "command": "jiradescent.resetRepos",
+        "title": "Reset Repositories to Start Branches",
+        "category": "Jiradescent",
+        "icon": "$(discard)"
+      },
+      {
+        "command": "jiradescent.openMappingFile",
+        "title": "Open Mapping File",
+        "category": "Jiradescent"
+      },
+      {
+        "command": "jiradescent.openBranchOnRemote",
+        "title": "Open Branch on GitHub",
+        "category": "Jiradescent",
+        "icon": "$(github)"
+      },
+      {
+        "command": "jiradescent.openPullRequest",
+        "title": "Open Pull Request\u2026",
+        "category": "Jiradescent",
+        "icon": "$(git-pull-request-create)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "jiradescent.resetRepos",
+          "when": "view == jiradescentTickets",
+          "group": "navigation@1"
+        },
+        {
+          "command": "jiradescent.refresh",
+          "when": "view == jiradescentTickets",
+          "group": "navigation@2"
+        },
+        {
+          "command": "jiradescent.openMappingFile",
+          "when": "view == jiradescentTickets",
+          "group": "9_config@1"
+        },
+        {
+          "command": "jiradescent.listRepos",
+          "when": "view == jiradescentTickets",
+          "group": "9_config@2"
+        },
+        {
+          "command": "jiradescent.setStartBranch",
+          "when": "view == jiradescentTickets",
+          "group": "9_config@3"
+        },
+        {
+          "command": "jiradescent.openSettings",
+          "when": "view == jiradescentTickets",
+          "group": "9_config@4"
+        },
+        {
+          "command": "jiradescent.createProject",
+          "when": "view == jiradescentProjects",
+          "group": "navigation@1"
+        },
+        {
+          "command": "jiradescent.resetRepos",
+          "when": "view == jiradescentProjects",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "jiradescent.checkoutTicket",
+          "when": "view =~ /^jiradescent(Tickets|Projects)$/ && viewItem =~ /^ticket/",
+          "group": "inline@1"
+        },
+        {
+          "command": "jiradescent.createBranches",
+          "when": "view =~ /^jiradescent(Tickets|Projects)$/ && viewItem =~ /^ticket/",
+          "group": "1_branch@1"
+        },
+        {
+          "command": "jiradescent.checkoutTicket",
+          "when": "view =~ /^jiradescent(Tickets|Projects)$/ && viewItem =~ /^ticket/",
+          "group": "1_branch@2"
+        },
+        {
+          "command": "jiradescent.linkBranch",
+          "when": "view =~ /^jiradescent(Tickets|Projects)$/ && viewItem =~ /^ticket/",
+          "group": "1_branch@3"
+        },
+        {
+          "command": "jiradescent.unlinkBranch",
+          "when": "view =~ /^jiradescent(Tickets|Projects)$/ && viewItem =~ /^ticket/",
+          "group": "1_branch@4"
+        },
+        {
+          "command": "jiradescent.unlinkBranch",
+          "when": "view =~ /^jiradescent(Tickets|Projects)$/ && viewItem == branch",
+          "group": "1_branch@1"
+        },
+        {
+          "command": "jiradescent.openInBrowser",
+          "when": "view =~ /^jiradescent(Tickets|Projects)$/ && viewItem =~ /^ticket/",
+          "group": "2_open@1"
+        },
+        {
+          "command": "jiradescent.copyKey",
+          "when": "view =~ /^jiradescent(Tickets|Projects)$/ && viewItem =~ /^ticket/",
+          "group": "3_copy@1"
+        },
+        {
+          "command": "jiradescent.copyKeyAndSummary",
+          "when": "view =~ /^jiradescent(Tickets|Projects)$/ && viewItem =~ /^ticket/",
+          "group": "3_copy@2"
+        },
+        {
+          "command": "jiradescent.addToProject",
+          "when": "view =~ /^jiradescent(Tickets|Projects)$/ && viewItem == ticket",
+          "group": "4_project@1"
+        },
+        {
+          "command": "jiradescent.removeFromProject",
+          "when": "view == jiradescentProjects && viewItem == ticketInProject",
+          "group": "4_project@1"
+        },
+        {
+          "command": "jiradescent.checkoutProject",
+          "when": "view == jiradescentProjects && viewItem == project",
+          "group": "inline@1"
+        },
+        {
+          "command": "jiradescent.checkoutProject",
+          "when": "view == jiradescentProjects && viewItem == project",
+          "group": "1_branch@1"
+        },
+        {
+          "command": "jiradescent.renameProject",
+          "when": "view == jiradescentProjects && viewItem == project",
+          "group": "5_edit@1"
+        },
+        {
+          "command": "jiradescent.deleteProject",
+          "when": "view == jiradescentProjects && viewItem == project",
+          "group": "5_edit@2"
+        },
+        {
+          "command": "jiradescent.openPullRequest",
+          "when": "view =~ /^jiradescent(Tickets|Projects)$/ && viewItem == branch",
+          "group": "inline@1"
+        },
+        {
+          "command": "jiradescent.openBranchOnRemote",
+          "when": "view =~ /^jiradescent(Tickets|Projects)$/ && viewItem == branch",
+          "group": "0_remote@1"
+        },
+        {
+          "command": "jiradescent.openPullRequest",
+          "when": "view =~ /^jiradescent(Tickets|Projects)$/ && viewItem == branch",
+          "group": "0_remote@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "jiradescent.openInBrowser",
+          "when": "false"
+        },
+        {
+          "command": "jiradescent.copyKey",
+          "when": "false"
+        },
+        {
+          "command": "jiradescent.copyKeyAndSummary",
+          "when": "false"
+        },
+        {
+          "command": "jiradescent.removeFromProject",
+          "when": "false"
+        },
+        {
+          "command": "jiradescent.renameProject",
+          "when": "false"
+        },
+        {
+          "command": "jiradescent.deleteProject",
+          "when": "false"
+        },
+        {
+          "command": "jiradescent.unlinkBranch",
+          "when": "false"
+        },
+        {
+          "command": "jiradescent.openBranchOnRemote",
+          "when": "false"
+        },
+        {
+          "command": "jiradescent.openPullRequest",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Jiradescent",
+      "properties": {
+        "jiradescent.baseUrl": {
+          "type": "string",
+          "default": "https://datacenterhawk.atlassian.net",
+          "markdownDescription": "Your Jira Cloud site URL, with no trailing slash."
+        },
+        "jiradescent.email": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "The Atlassian account email used for API authentication. The API token itself is stored in your OS keychain, not here \u2014 run **Jiradescent: Sign In** to set it."
+        },
+        "jiradescent.jql": {
+          "type": "string",
+          "default": "assignee = currentUser() AND statusCategory != Done ORDER BY updated DESC",
+          "markdownDescription": "JQL used to populate the tree."
+        },
+        "jiradescent.statusOrder": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "To Do",
+            "Revision Needed",
+            "Blocked",
+            "In Progress",
+            "Code Review",
+            "QA",
+            "Passed QA",
+            "Ready for Merge",
+            "Merged to Release/Maintenance"
+          ],
+          "markdownDescription": "Status groups, in display order. Names must match Jira exactly, including case. Statuses returned by Jira but missing here are appended at the end. Listing a status keeps it visible even when empty, which is what makes it a valid drop target."
+        },
+        "jiradescent.requireActiveSprint": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Hide tickets that are assigned to you but are not in an active sprint, unless you have a branch mapped to them or they belong to a project. Pulling a ticket out of a sprint does not unassign it, so without this it lingers on the board indefinitely. If the sprint query fails (a project with no board, or an instance without the Sprint field) nothing is hidden."
+        },
+        "jiradescent.activeSprintJql": {
+          "type": "string",
+          "default": "assignee = currentUser() AND sprint in openSprints()",
+          "markdownDescription": "Query identifying which of your tickets are in an active sprint. Only the issue keys are used. Ignored when `#jiradescent.requireActiveSprint#` is off."
+        },
+        "jiradescent.statusIcons": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {
+            "To Do": "list-unordered",
+            "Revision Needed": "request-changes",
+            "Blocked": "circle-slash",
+            "In Progress": "code-oss",
+            "Code Review": "code-review",
+            "QA": "beaker",
+            "Passed QA": "pass",
+            "Ready for Merge": "git-merge",
+            "Merged to Release/Maintenance": "rocket"
+          },
+          "markdownDescription": "Codicon shown beside each status group, keyed by status name (matched case-insensitively). A status with no entry gets no icon. Browse the available names in `@vscode/codicons/dist/codicon.html` inside your editor's install directory."
+        },
+        "jiradescent.refreshInterval": {
+          "type": "number",
+          "default": 300,
+          "markdownDescription": "Seconds between automatic refreshes. Set to `0` to disable."
+        },
+        "jiradescent.maxPages": {
+          "type": "number",
+          "default": 10,
+          "markdownDescription": "Safety cap on pages fetched per refresh (100 issues per page)."
+        },
+        "jiradescent.defaultStartBranch": {
+          "type": "string",
+          "default": "develop",
+          "markdownDescription": "Branch new branches are cut from, and that repos are returned to on checkout, when a repo has no entry in `#jiradescent.startBranches#`."
+        },
+        "jiradescent.resetUnmappedRepos": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "On checkout, return repositories the ticket does not touch to their start branch, so switching tickets never leaves a repo stranded on a previous ticket's branch. Repos already on their start branch are left completely alone \u2014 they are not validated and cannot block the checkout."
+        },
+        "jiradescent.startBranches": {
+          "type": "object",
+          "default": {},
+          "additionalProperties": {
+            "type": "string"
+          },
+          "markdownDescription": "Per-repository start branch, keyed by the repo's path relative to the open folder. Example: `{ \"api-service\": \"release/2026.8\" }`. The remote-tracking copy (`origin/\u2026`) is preferred automatically after fetching."
+        },
+        "jiradescent.branchTemplate": {
+          "type": "string",
+          "default": "feat/{key-lower}-{summary-slug}",
+          "markdownDescription": "Pre-filled branch name. Placeholders: `{key}` `{key-lower}` `{key-upper}` `{summary-slug}` `{project}` `{number}`. You can always edit the name before it is created \u2014 switching the prefix to `merge/` is a one-word change."
+        },
+        "jiradescent.maxSlugLength": {
+          "type": "number",
+          "default": 40,
+          "markdownDescription": "Maximum length of `{summary-slug}`. Truncates on a word boundary where possible."
+        },
+        "jiradescent.repoScanDepth": {
+          "type": "number",
+          "default": 2,
+          "markdownDescription": "How many levels below each open folder to search for repositories. Scanning stops descending once a `.git` is found."
+        },
+        "jiradescent.extraRepoPaths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "Absolute paths to additional repositories outside the open folder."
+        },
+        "jiradescent.blockOnUntracked": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Count untracked files as uncommitted changes when deciding whether to abort a checkout. Off by default because git itself allows checkout with untracked files present, so build output would otherwise block every checkout."
+        },
+        "jiradescent.mappingFilePath": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Override the location of `mappings.json`. Leave empty to keep it in the extension's global storage. The file is meant to be hand-editable \u2014 see **Jiradescent: Open Mapping File**."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"dist-test/test/**/*.test.js\"",
+    "pretest": "tsc -p tsconfig.test.json",
+    "package": "npm run typecheck && node esbuild.mjs --production && npx @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.0"
+  },
+  "allowScripts": {
+    "esbuild@0.24.2": true
+  }
+}
